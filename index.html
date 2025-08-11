@@ -3,72 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Livescore Dashboard</title>
+    <title>Zbond Digital Login</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
+            background-color: #5ce1e6;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
         }
-        
         .login-container {
             background-color: white;
             padding: 30px;
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 400px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             text-align: center;
+            width: 300px;
         }
-        
-        h1 {
-            color: #333;
-            margin-bottom: 24px;
-        }
-        
-        .input-group {
+        .logo {
             margin-bottom: 20px;
+        }
+        .logo img {
+            width: 220px;
+            height: auto;
+        }
+        .company-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .contact {
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
             text-align: left;
         }
-        
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #555;
+            margin-bottom: 5px;
+            font-size: 14px;
         }
-        
         input {
             width: 100%;
-            padding: 10px;
+            padding: 8px;
+            box-sizing: border-box;
             border: 1px solid #ddd;
             border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 16px;
         }
-        
         button {
-            background-color: #4CAF50;
+            background-color: #5ce1e6;
             color: white;
             border: none;
-            padding: 12px 20px;
+            padding: 10px 20px;
             border-radius: 4px;
             cursor: pointer;
-            font-size: 16px;
             width: 100%;
-            transition: background-color 0.3s;
+            font-size: 16px;
+            font-weight: bold;
         }
-        
         button:hover {
-            background-color: #45a049;
+            background-color: #4acfd4;
         }
-        
-        .error-message {
-            color: #f44336;
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
             margin-top: 10px;
             display: none;
         }
@@ -76,21 +82,26 @@
 </head>
 <body>
     <div class="login-container">
-        <h1>Login Dashboard Livescore</h1>
-        <form id="loginForm">
+        <div class="logo">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiM3g9zpKw-AtJ25kWa3ilMchF3H7ufLVaKaUbNaDdFDNALEwL87wt1y7jdxCJZuN3MUhZhpNl81TREDeN1lZbNW7VaUbN2TOtkh7fkW46tbZTS6jTHaZVA-pdeSKSnFiIIigBlaus0gjWFnjhg8TjNZbMox-wYAnh6e0-mC7khGolfbVW-wGs2j6CXfg/s1920/1000140835.png" alt="Zbond Digital Logo">
+        </div>
+      <form id="loginForm">
             <div class="input-group">
-                <label for="username">Username</label>
+                <label for="username">Masukkan user</label>
                 <input type="text" id="username" name="username" required>
             </div>
             <div class="input-group">
-                <label for="password">Password</label>
+                <label for="password">Masukkan password</label>
                 <input type="password" id="password" name="password" required>
             </div>
             <button type="submit">Login</button>
-            <div id="errorMessage" class="error-message">
-                Username atau password salah!
-            </div>
+            <div class="error" id="errorMessage">Username atau password salah</div>
         </form>
+        
+        <div class="footer">
+            Jika tidak punya akses silahkan hubungi <strong>Zbond Digital</strong><br><br>
+            © zbond Digital | Score Live
+        </div>
     </div>
 
     <script>
@@ -99,14 +110,12 @@
             
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
-            const errorMessage = document.getElementById('errorMessage');
             
             if (username === 'admin' && password === 'admin') {
-                // Redirect ke dashboard jika login berhasil
-                window.location.href = 'https://shariang12.github.io/livescore/dashboard.html';
+                // Redirect to the hidden URL
+                window.location.href = 'https://silatcaak.vercel.app';
             } else {
-                // Tampilkan pesan error jika login gagal
-                errorMessage.style.display = 'block';
+                document.getElementById('errorMessage').style.display = 'block';
             }
         });
     </script>
